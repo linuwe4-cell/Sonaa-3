@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&family=Gloria+Hallelujah&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&family=Indie+Flower&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+<div class="hearts-bg" id="hearts"></div>
+
+<div class="container">
+
+  <div id="screen-1">
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" class="cute-gif" alt="Cute gif">
+    <h1 id="askText"></h1>
+
+    <div class="btn-group">
+      <button class="btn-yes" onclick="handleYesClick()">YES 💕</button>
+      <button class="btn-no" id="noBtn">NO</button>
+    </div>
+  </div>
+
+  <div id="screen-2" class="hidden">
+    <h1 id="yesText"></h1>
+
+    <div class="gift-grid">
+      <div class="gift-box" id="gift-1" onclick="handleGift(0)">
+        <div class="gift-icon">💌</div>
+        <span>Gift 1</span>
+      </div>
+
+      <div class="gift-box locked" id="gift-2">
+        <div class="gift-icon">🔒</div>
+        <span>Locked</span>
+      </div>
+
+      <div class="gift-box locked" id="gift-3">
+        <div class="gift-icon">🔒</div>
+        <span>Locked</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-3" class="hidden">
+    <div class="content-view">
+      <button class="back-btn" onclick="backToGifts()">← Back</button>
+      <div id="gift-content"></div>
+    </div>
+  </div>
+
+  <div id="screen-5" class="hidden">
+    <div class="hint-text" id="cakeHint">click on fire to blow it out</div>
+
+    <div class="canvas-cake">
+        <div class="cake">
+            <div class="candle">
+                <div class="flame" id="flame"></div>
+                <div class="smoke" id="smoke"></div>
+            </div>
+            <div class="layer layer3"></div>
+            <div class="layer layer2"></div>
+            <div class="layer layer1"></div>
+        </div>
+    </div>
+  </div>
+
+  <div id="screen-4" class="hidden">
+    <h1>🎂 Happy Birthday 🎂</h1>
+    <p id="finalText"></p>
+    <p class="signature" id="signature"></p>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

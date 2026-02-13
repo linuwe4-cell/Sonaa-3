@@ -1,0 +1,348 @@
+/* =========================================
+   PROJECT STYLES (UPDATED FOR MOBILE)
+   ========================================= */
+:root {
+  --pink: #ff8fa3;
+  --dark: #c9184a;
+  --bg: #fff0f3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Prevents scrollbars on main body */
+}
+
+.hidden { display: none !important; }
+
+.container {
+  max-width: 800px;
+  width: 100%;
+  padding: 15px; /* Reduced padding */
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+h1 {
+  font-family: 'Fredoka One';
+  color: var(--dark);
+  font-size: 1.8rem; /* Smaller base font size */
+  margin: 15px 0;
+}
+
+.cute-gif {
+  width: 140px; /* Reduced from 200px */
+  border-radius: 15px;
+}
+
+/* BUTTON GROUP */
+.btn-group {
+  margin-top: 20px;
+  position: relative;
+  height: 60px; /* Reduced height */
+}
+
+button {
+  padding: 10px 25px; /* Smaller button padding */
+  border-radius: 40px;
+  border: none;
+  font-family: 'Fredoka One';
+  font-size: 1rem; /* Smaller text */
+  cursor: pointer;
+}
+
+/* YES */
+.btn-yes {
+  background: var(--pink);
+  color: white;
+  box-shadow: 0 4px 0 var(--dark);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-120%);
+}
+
+/* NO - Infinite Slide */
+.btn-no {
+  background: white;
+  box-shadow: 0 4px 0 #ccc;
+  position: absolute;
+  left: 50%;
+  transform: translateX(20%);
+  transition: transform 0.2s ease;
+}
+
+/* GIFTS */
+.gift-grid {
+  display: flex;
+  gap: 15px; /* Smaller gap */
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap; /* Allows wrapping on very small screens */
+}
+
+.gift-box {
+  width: 90px;  /* Reduced from 120px */
+  height: 90px; /* Reduced from 120px */
+  background: white;
+  border-radius: 15px;
+  border: 3px solid var(--pink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.gift-box.locked {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.gift-icon { font-size: 2rem; margin-bottom: 5px; } /* Smaller icon */
+.gift-box span { font-size: 0.8rem; font-weight: bold; }
+
+/* CONTENT VIEW */
+.content-view {
+  background: white;
+  padding: 20px; /* Reduced padding */
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+  position: relative;
+  max-width: 95%;
+  margin: 0 auto;
+}
+
+.back-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #eee;
+  padding: 5px 15px;
+  font-size: 0.8rem;
+}
+
+/* LETTER */
+.letter-content {
+  font-family: 'Hind Siliguri', 'Gloria Hallelujah', sans-serif;
+  font-size: 0.95rem; /* Smaller text for reading */
+  line-height: 1.5;
+  background: #fffcf5;
+  padding: 15px;
+  border: 2px dashed var(--pink);
+  border-radius: 10px;
+  min-height: 140px;
+  white-space: pre-line;
+  margin-top: 25px; /* Space for back button */
+}
+
+.letter-pagination {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.pag-btn {
+  background: var(--pink);
+  color: white;
+  box-shadow: 0 3px 0 var(--dark);
+  font-size: 0.9rem;
+  padding: 8px 16px;
+}
+
+/* --- FIXED SCROLLING COLLAGE --- */
+.collage-container {
+  max-height: 240px; /* Smaller height for mobile */
+  overflow-y: auto; 
+  background: #fff0f3;
+  border-radius: 15px;
+  padding: 8px;
+  margin: 15px 0;
+  border: 2px dashed var(--pink);
+}
+
+.collage-grid {
+  column-count: 2; 
+  column-gap: 8px;
+}
+
+.collage-img {
+  width: 100%;
+  margin-bottom: 8px; 
+  border-radius: 10px;
+  border: 2px solid white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  break-inside: avoid; 
+}
+
+.scroll-hint {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 5px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+/* FINAL SCREEN FADE LOGIC */
+#screen-4 {
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+}
+
+.signature {
+  font-family: 'Gloria Hallelujah', cursive;
+  margin-top: 20px;
+  font-size: 1.1rem;
+}
+
+/* HEARTS BG */
+.hearts-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   CAKE STYLES (SCALED DOWN FOR MOBILE)
+   ========================================= */
+
+.canvas-cake {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 220px; /* Reduced height */
+    position: relative;
+    animation: sceneIn 1.1s cubic-bezier(.25,1,.35,1) forwards;
+    transform: scale(0.8); /* Scales the whole cake down to 80% */
+}
+
+@keyframes sceneIn {
+    from { opacity: 0; transform: scale(0.7) translateY(16px); }
+    to { opacity: 1; transform: scale(0.8) translateY(0); }
+}
+
+.hint-text {
+    font-family: 'Indie Flower', cursive;
+    font-size: 1rem;
+    color: #b85c7a;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: hintFade 1s ease forwards;
+    animation-delay: 1.5s;
+}
+
+.hint-text.hide {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+@keyframes hintFade { to { opacity: 1; } }
+
+.cake {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    animation: cakeFloat 12s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.layer {
+    border-radius: 10px 10px 5px 5px;
+    transform: translateY(22px) scaleY(0.85);
+    opacity: 0;
+    animation: cakeRise 0.9s cubic-bezier(.22,1,.36,1) forwards;
+    box-shadow: inset 0 0 0 1.5px rgba(0,0,0,0.6), 0 10px 20px rgba(0,0,0,0.25);
+}
+
+.layer1 { width: 190px; height: 48px; background: linear-gradient(#ffffff, #f5cfd9); animation-delay: 0.2s; }
+.layer2 { width: 145px; height: 40px; background: linear-gradient(#ffffff, #f0bfcf); animation-delay: 0.6s; }
+.layer3 { width: 105px; height: 32px; background: linear-gradient(#ffffff, #eab0c4); animation-delay: 1s; }
+
+@keyframes cakeRise {
+    60% { transform: translateY(-2px) scaleY(1.04); opacity: 1; }
+    100% { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+
+.candle {
+    width: 7px; height: 32px;
+    background: linear-gradient(#fff6c7, #f1d38a);
+    margin-bottom: -6px; position: relative; z-index: 2;
+    opacity: 0; transform: translateY(-10px);
+    animation: candleIn 0.5s ease forwards; animation-delay: 1.45s;
+    box-shadow: inset 0 0 0 1.5px rgba(0,0,0,0.65);
+}
+
+@keyframes candleIn { to { opacity: 1; transform: translateY(0); } }
+
+.flame {
+    width: 16px; height: 24px;
+    position: absolute; top: -28px; left: -4.5px;
+    background: radial-gradient(circle at 50% 60%, #ffd966, #ff9d00 60%, #ff6a00);
+    border-radius: 50% 50% 35% 35%;
+    box-shadow: 0 0 20px rgba(255,160,60,0.85);
+    animation: flameFlicker 0.55s ease-in-out infinite;
+    cursor: pointer; z-index: 5;
+}
+
+@keyframes flameFlicker { 50% { transform: scale(1.06) rotate(1deg); } }
+.flame.out { animation: blowOut 0.4s ease forwards; }
+@keyframes blowOut { to { transform: scale(0); opacity: 0; } }
+
+.smoke {
+    position: absolute; top: -32px; left: -8px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: rgba(200,200,200,0.6);
+    opacity: 0; pointer-events: none; z-index: 4;
+}
+
+.smoke.active { animation: smokeRise 1.6s ease forwards; }
+
+@keyframes smokeRise {
+    0% { opacity: 0.6; transform: translateY(0) scale(0.6); }
+    100% { opacity: 0; transform: translateY(-36px) scale(1.4); }
+}
+
+/* --- MOBILE SPECIFIC TWEAKS --- */
+@media (max-width: 600px) {
+  h1 { font-size: 1.5rem; }
+  .cute-gif { width: 120px; }
+  .gift-box { width: 80px; height: 80px; }
+  .gift-icon { font-size: 1.8rem; }
+  .container { padding: 10px; }
+  .letter-content { min-height: 120px; font-size: 0.9rem; }
+  .canvas-cake { transform: scale(0.65); height: 200px; } /* Even smaller cake for mobile */
+}
